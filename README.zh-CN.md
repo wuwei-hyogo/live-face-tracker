@@ -33,6 +33,7 @@ cmake --build --preset windows-msvc-opencv-release
 
 - [安装说明](docs/zh-CN/INSTALL.md)
 - [跨平台构建](docs/zh-CN/CROSS_PLATFORM.md)
+- [移动端 Demo](docs/zh-CN/MOBILE_DEMOS.md)
 - [使用说明](docs/zh-CN/USAGE.md)
 - [架构说明](docs/zh-CN/ARCHITECTURE.md)
 - [故障排查](docs/zh-CN/TROUBLESHOOTING.md)

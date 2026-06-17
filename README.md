@@ -33,6 +33,7 @@ Press `q` or `Esc` to quit.
 
 - [Installation](docs/INSTALL.md)
 - [Cross-platform Builds](docs/CROSS_PLATFORM.md)
+- [Mobile Demos](docs/MOBILE_DEMOS.md)
 - [Usage](docs/USAGE.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)

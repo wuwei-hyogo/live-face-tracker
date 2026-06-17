@@ -13,3 +13,4 @@ All notable changes to this project will be documented in this file.
 - Split reusable detection logic into `live_face_tracker_core`.
 - Added cross-platform CMake presets and scripts for Linux, Android, and iOS.
 - Added multilingual cross-platform build documentation.
+- Added Android and iOS native demo app examples.

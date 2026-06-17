@@ -103,7 +103,7 @@ cmake --build --preset ios-arm64-release
 
 ## モバイル統合メモ
 
-コアライブラリは `cv::Mat` フレームを受け取り、検出矩形を返します。Android と iOS ではカメラ、権限、UI の実装が異なるため、このリポジトリには現時点で完全なモバイル UI アプリは含まれていません。
+コアライブラリは `cv::Mat` フレームを受け取り、検出矩形を返します。Android と iOS ではカメラ、権限、UI の実装が異なるため、このリポジトリでは `examples/android` と `examples/ios` にネイティブ Demo App を提供しています。
 
 推奨される統合手順：
 
@@ -112,6 +112,8 @@ cmake --build --preset ios-arm64-release
 3. `haarcascade_frontalface_default.xml` を読み込む。
 4. `live_face_tracker::Tracker::detect` を呼び出す。
 5. アプリの UI 層で検出矩形を描画する。
+
+実行可能なサンプル構成については、[モバイル Demo](MOBILE_DEMOS.md)を参照してください。
 
 ## 現在のプラットフォーム表
 

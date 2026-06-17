@@ -103,7 +103,7 @@ The output is the `live_face_tracker_core` library for iOS arm64.
 
 ## Mobile Integration Notes
 
-The core library accepts `cv::Mat` frames and returns detection rectangles. Android and iOS camera access differs by platform, so the repository does not ship a full mobile UI app yet.
+The core library accepts `cv::Mat` frames and returns detection rectangles. Android and iOS camera access differs by platform, so the repository ships native demo apps under `examples/android` and `examples/ios` as integration references.
 
 Suggested integration path:
 
@@ -112,6 +112,8 @@ Suggested integration path:
 3. Load `haarcascade_frontalface_default.xml`.
 4. Call `live_face_tracker::Tracker::detect`.
 5. Draw result boxes using the app UI layer.
+
+See [Mobile Demos](MOBILE_DEMOS.md) for runnable sample app structure.
 
 ## Current Platform Matrix
 

@@ -103,7 +103,7 @@ cmake --build --preset ios-arm64-release
 
 ## 移动端集成说明
 
-核心库接收 `cv::Mat` 帧并返回检测框。Android 和 iOS 的摄像头访问、权限和 UI 差异较大，因此当前仓库先提供可复用核心库，不包含完整移动端 UI App。
+核心库接收 `cv::Mat` 帧并返回检测框。Android 和 iOS 的摄像头访问、权限和 UI 差异较大，因此仓库在 `examples/android` 和 `examples/ios` 下提供原生 Demo App 作为接入参考。
 
 建议接入流程：
 
@@ -112,6 +112,8 @@ cmake --build --preset ios-arm64-release
 3. 加载 `haarcascade_frontalface_default.xml`。
 4. 调用 `live_face_tracker::Tracker::detect`。
 5. 在 App UI 层绘制检测框。
+
+可运行示例结构请参见[移动端 Demo](MOBILE_DEMOS.md)。
 
 ## 当前平台矩阵
 
