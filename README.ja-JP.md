@@ -62,4 +62,4 @@ cmake --build --preset windows-msvc-opencv-release
 
 ## ライセンス
 
-MIT。詳細は [LICENSE](LICENSE) を参照してください。
+BSD Zero Clause License。詳細は [LICENSE](LICENSE) を参照してください。

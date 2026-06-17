@@ -64,4 +64,4 @@ This is an early open-source demo intended for learning, prototyping, and extens
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+BSD Zero Clause License. See [LICENSE](LICENSE).
