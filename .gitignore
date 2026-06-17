@@ -1,0 +1,14 @@
+build/
+build-msvc/
+out/
+.vs/
+.vscode/
+*.user
+*.suo
+*.obj
+*.exe
+*.dll
+*.lib
+*.pdb
+*.ilk
+*.log

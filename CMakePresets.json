@@ -1,0 +1,23 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "windows-msvc-opencv",
+      "displayName": "Windows MSVC with local OpenCV",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build-msvc",
+      "cacheVariables": {
+        "CMAKE_INSTALL_PREFIX": "${sourceDir}/install",
+        "OpenCV_DIR": "C:/opencv/opencv/build/x64/vc16/lib"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-msvc-opencv-release",
+      "configurePreset": "windows-msvc-opencv",
+      "configuration": "Release"
+    }
+  ]
+}
