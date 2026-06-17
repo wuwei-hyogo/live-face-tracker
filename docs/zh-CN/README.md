@@ -5,6 +5,7 @@ Live Face Tracker 是一个 C++17 + OpenCV 实时摄像头检测项目。
 ## 文档目录
 
 - [安装说明](INSTALL.md)
+- [跨平台构建](CROSS_PLATFORM.md)
 - [使用说明](USAGE.md)
 - [架构说明](ARCHITECTURE.md)
 - [故障排查](TROUBLESHOOTING.md)

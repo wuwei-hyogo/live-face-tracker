@@ -5,6 +5,7 @@ Live Face Tracker は、C++17 + OpenCV のリアルタイムカメラ検出プ�
 ## ドキュメント一覧
 
 - [インストール](INSTALL.md)
+- [クロスプラットフォームビルド](CROSS_PLATFORM.md)
 - [使い方](USAGE.md)
 - [アーキテクチャ](ARCHITECTURE.md)
 - [トラブルシューティング](TROUBLESHOOTING.md)

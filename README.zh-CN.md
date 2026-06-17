@@ -15,6 +15,7 @@ Live Face Tracker 是一个基于 C++17 和 OpenCV 的桌面演示项目，用�
 - 可配置摄像头编号与检测缩放比例
 - 本地处理，不上传或保存摄像头画面
 - 基于 CMake，适用于 Windows、Linux 和 macOS
+- 支持 Android 和 iOS 核心库交叉编译，便于接入移动端 App
 
 ## 快速开始
 
@@ -31,6 +32,7 @@ cmake --build --preset windows-msvc-opencv-release
 ## 文档
 
 - [安装说明](docs/zh-CN/INSTALL.md)
+- [跨平台构建](docs/zh-CN/CROSS_PLATFORM.md)
 - [使用说明](docs/zh-CN/USAGE.md)
 - [架构说明](docs/zh-CN/ARCHITECTURE.md)
 - [故障排查](docs/zh-CN/TROUBLESHOOTING.md)

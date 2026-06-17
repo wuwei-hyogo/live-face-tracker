@@ -1,6 +1,6 @@
 # 架构说明
 
-当前实现主要位于 `src/main.cpp`。
+可复用检测逻辑位于 `src/tracker.cpp` 和 `include/live_face_tracker/tracker.hpp`。桌面摄像头程序位于 `src/main.cpp`。
 
 ## 处理流程
 
@@ -16,6 +16,14 @@
 ```
 
 ## 主要模块
+
+`live_face_tracker_core`
+
+CMake 核心库目标，供桌面、Android 和 iOS 构建使用。
+
+`live_face_tracker`
+
+桌面可执行程序目标。Android 和 iOS 构建会自动关闭该目标。
 
 `AppOptions`
 
@@ -40,6 +48,10 @@
 `main`
 
 初始化 OpenCV、打开摄像头、执行主循环并处理退出。
+
+`Tracker`
+
+加载人脸级联模型，执行人脸和运动检测，并绘制检测框。
 
 ## 使用的 OpenCV 模块
 

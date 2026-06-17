@@ -1,6 +1,6 @@
 # アーキテクチャ
 
-現在の実装は主に `src/main.cpp` にあります。
+再利用可能な検出ロジックは `src/tracker.cpp` と `include/live_face_tracker/tracker.hpp` にあります。デスクトップカメラアプリは `src/main.cpp` にあります。
 
 ## 処理パイプライン
 
@@ -16,6 +16,14 @@
 ```
 
 ## 主なコンポーネント
+
+`live_face_tracker_core`
+
+デスクトップ、Android、iOS ビルドで使う CMake のコアライブラリターゲットです。
+
+`live_face_tracker`
+
+デスクトップ実行ファイルターゲットです。Android と iOS では自動的に無効になります。
 
 `AppOptions`
 
@@ -40,6 +48,10 @@ Haar cascade モデルを探します。まず `--cascade` で指定されたパ
 `main`
 
 OpenCV を初期化し、カメラを開き、メインループと終了処理を担当します。
+
+`Tracker`
+
+顔 cascade を読み込み、顔と動体の検出を行い、検出矩形を描画します。
 
 ## 使用する OpenCV モジュール
 

@@ -14,8 +14,7 @@
 付属の preset でビルドします。
 
 ```powershell
-cmake --preset windows-msvc-opencv
-cmake --build --preset windows-msvc-opencv-release
+.\scripts\build-windows.ps1
 ```
 
 実行ファイルは次の場所に生成されます。
@@ -42,8 +41,7 @@ cmake --build build-msvc --config Release
 OpenCV の開発パッケージをインストールしてからビルドします。
 
 ```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build
+./scripts/build-linux.sh
 ```
 
 ## macOS
@@ -57,3 +55,5 @@ cmake --build build
 ```
 
 CMake が OpenCV を見つけられない場合は、`OpenCV_DIR` を指定してください。
+
+Android と iOS のコアライブラリビルドについては、[クロスプラットフォームビルド](CROSS_PLATFORM.md)を参照してください。

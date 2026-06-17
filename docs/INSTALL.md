@@ -14,8 +14,7 @@ The current workspace is configured for this local setup:
 Build with the included preset:
 
 ```powershell
-cmake --preset windows-msvc-opencv
-cmake --build --preset windows-msvc-opencv-release
+.\scripts\build-windows.ps1
 ```
 
 The executable is created at:
@@ -42,8 +41,7 @@ cmake --build build-msvc --config Release
 Install OpenCV development packages with your package manager, then build:
 
 ```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build
+./scripts/build-linux.sh
 ```
 
 The executable is usually:
@@ -63,6 +61,8 @@ cmake --build build
 ```
 
 If CMake cannot find OpenCV, pass `OpenCV_DIR` to the OpenCV CMake package directory.
+
+For Android and iOS core-library builds, see [Cross-platform Builds](CROSS_PLATFORM.md).
 
 ## Verify OpenCV
 

@@ -15,6 +15,7 @@ The application opens a local camera, detects faces with an OpenCV Haar cascade 
 - Adjustable camera index and detection scale
 - Local-only processing with no frame upload or storage
 - CMake-based build for Windows, Linux, and macOS
+- Core-library build path for Android and iOS integration
 
 ## Quick Start
 
@@ -31,6 +32,7 @@ Press `q` or `Esc` to quit.
 ## Documentation
 
 - [Installation](docs/INSTALL.md)
+- [Cross-platform Builds](docs/CROSS_PLATFORM.md)
 - [Usage](docs/USAGE.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)

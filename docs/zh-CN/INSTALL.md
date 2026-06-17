@@ -14,8 +14,7 @@
 使用内置 preset 构建：
 
 ```powershell
-cmake --preset windows-msvc-opencv
-cmake --build --preset windows-msvc-opencv-release
+.\scripts\build-windows.ps1
 ```
 
 可执行文件会生成在：
@@ -42,8 +41,7 @@ cmake --build build-msvc --config Release
 安装 OpenCV 开发包后构建：
 
 ```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build
+./scripts/build-linux.sh
 ```
 
 ## macOS
@@ -57,3 +55,5 @@ cmake --build build
 ```
 
 如果 CMake 找不到 OpenCV，请显式传入 `OpenCV_DIR`。
+
+Android 和 iOS 核心库构建请参见[跨平台构建](CROSS_PLATFORM.md)。

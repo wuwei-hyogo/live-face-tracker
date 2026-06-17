@@ -10,3 +10,6 @@ All notable changes to this project will be documented in this file.
 - Added CMake build configuration.
 - Added Windows MSVC OpenCV CMake preset.
 - Added README, installation, usage, architecture, troubleshooting, privacy, contribution, and security documentation.
+- Split reusable detection logic into `live_face_tracker_core`.
+- Added cross-platform CMake presets and scripts for Linux, Android, and iOS.
+- Added multilingual cross-platform build documentation.

@@ -1,15 +1,13 @@
-#include <opencv2/core.hpp>
+#include "live_face_tracker/tracker.hpp"
+
 #include <opencv2/highgui.hpp>
 #include <opencv2/imgproc.hpp>
-#include <opencv2/objdetect.hpp>
-#include <opencv2/video/background_segm.hpp>
 #include <opencv2/videoio.hpp>
 
 #include <algorithm>
 #include <iostream>
 #include <optional>
 #include <string>
-#include <vector>
 
 namespace {
 
@@ -73,93 +71,6 @@ std::optional<AppOptions> parse_args(int argc, char** argv) {
     return options;
 }
 
-std::string resolve_cascade_path(const std::string& user_path) {
-    if (!user_path.empty()) {
-        return user_path;
-    }
-
-    const std::vector<std::string> candidates = {
-        "haarcascade_frontalface_default.xml",
-        "data/haarcascade_frontalface_default.xml",
-        "models/haarcascade_frontalface_default.xml",
-    };
-
-    for (const auto& candidate : candidates) {
-        try {
-            const auto resolved = cv::samples::findFile(candidate, false, false);
-            if (!resolved.empty()) {
-                return resolved;
-            }
-        } catch (const cv::Exception&) {
-        }
-    }
-
-    return {};
-}
-
-cv::Rect scale_rect(const cv::Rect& rect, double factor) {
-    return cv::Rect{
-        static_cast<int>(rect.x / factor),
-        static_cast<int>(rect.y / factor),
-        static_cast<int>(rect.width / factor),
-        static_cast<int>(rect.height / factor),
-    };
-}
-
-void draw_face_box(cv::Mat& frame, const cv::Rect& face, std::size_t index) {
-    const cv::Scalar color(40, 220, 90);
-    const int thickness = 2;
-
-    cv::rectangle(frame, face, color, thickness);
-
-    const std::string label = "face " + std::to_string(index + 1);
-    int baseline = 0;
-    const auto label_size = cv::getTextSize(label, cv::FONT_HERSHEY_SIMPLEX, 0.55, 1, &baseline);
-    const int label_top = std::max(face.y - label_size.height - 8, 0);
-    const cv::Rect label_bg(face.x, label_top, label_size.width + 10, label_size.height + baseline + 8);
-
-    cv::rectangle(frame, label_bg, color, cv::FILLED);
-    cv::putText(
-        frame,
-        label,
-        cv::Point(face.x + 5, label_top + label_size.height + 2),
-        cv::FONT_HERSHEY_SIMPLEX,
-        0.55,
-        cv::Scalar(15, 20, 20),
-        1,
-        cv::LINE_AA
-    );
-}
-
-void draw_motion_boxes(cv::Mat& frame, const std::vector<std::vector<cv::Point>>& contours) {
-    const cv::Scalar color(70, 170, 255);
-
-    for (const auto& contour : contours) {
-        const double area = cv::contourArea(contour);
-        if (area < 1200.0) {
-            continue;
-        }
-
-        const cv::Rect box = cv::boundingRect(contour);
-        const double frame_area = static_cast<double>(frame.cols * frame.rows);
-        if (box.area() > frame_area * 0.70) {
-            continue;
-        }
-
-        cv::rectangle(frame, box, color, 2);
-        cv::putText(
-            frame,
-            "motion",
-            cv::Point(box.x, std::max(box.y - 8, 16)),
-            cv::FONT_HERSHEY_SIMPLEX,
-            0.55,
-            color,
-            2,
-            cv::LINE_AA
-        );
-    }
-}
-
 } // namespace
 
 int main(int argc, char** argv) {
@@ -169,9 +80,9 @@ int main(int argc, char** argv) {
     }
     const auto options = parsed_options.value();
 
-    cv::CascadeClassifier face_detector;
-    const auto cascade_path = resolve_cascade_path(options.cascade_path);
-    if (cascade_path.empty() || !face_detector.load(cascade_path)) {
+    live_face_tracker::Tracker tracker;
+    const auto cascade_path = live_face_tracker::resolveCascadePath(options.cascade_path);
+    if (cascade_path.empty() || !tracker.loadCascade(cascade_path)) {
         std::cerr
             << "Failed to load face cascade model.\n"
             << "Pass a valid model path with --cascade <path>.\n"
@@ -192,10 +103,9 @@ int main(int argc, char** argv) {
     cv::namedWindow(window_name, cv::WINDOW_NORMAL);
 
     cv::Mat frame;
-    cv::Mat resized;
-    cv::Mat gray;
-    cv::Mat motion_mask;
-    cv::Ptr<cv::BackgroundSubtractor> motion_detector = cv::createBackgroundSubtractorMOG2(500, 32.0, false);
+    live_face_tracker::DetectionOptions detection_options;
+    detection_options.scale = options.scale;
+    detection_options.detect_motion = options.detect_motion;
 
     while (true) {
         camera >> frame;
@@ -204,36 +114,10 @@ int main(int argc, char** argv) {
             break;
         }
 
-        cv::resize(frame, resized, cv::Size(), options.scale, options.scale, cv::INTER_LINEAR);
-        cv::cvtColor(resized, gray, cv::COLOR_BGR2GRAY);
-        cv::equalizeHist(gray, gray);
+        const auto result = tracker.detect(frame, detection_options);
+        tracker.drawDetections(frame, result);
 
-        std::vector<cv::Rect> faces;
-        face_detector.detectMultiScale(
-            gray,
-            faces,
-            1.1,
-            5,
-            cv::CASCADE_SCALE_IMAGE,
-            cv::Size(40, 40)
-        );
-
-        for (std::size_t i = 0; i < faces.size(); ++i) {
-            draw_face_box(frame, scale_rect(faces[i], options.scale), i);
-        }
-
-        if (options.detect_motion) {
-            motion_detector->apply(frame, motion_mask);
-            cv::threshold(motion_mask, motion_mask, 200, 255, cv::THRESH_BINARY);
-            cv::erode(motion_mask, motion_mask, cv::Mat(), cv::Point(-1, -1), 1);
-            cv::dilate(motion_mask, motion_mask, cv::Mat(), cv::Point(-1, -1), 3);
-
-            std::vector<std::vector<cv::Point>> contours;
-            cv::findContours(motion_mask, contours, cv::RETR_EXTERNAL, cv::CHAIN_APPROX_SIMPLE);
-            draw_motion_boxes(frame, contours);
-        }
-
-        const std::string status = "faces: " + std::to_string(faces.size())
+        const std::string status = "faces: " + std::to_string(result.faces.size())
             + " | motion: " + std::string(options.detect_motion ? "on" : "off")
             + " | q/Esc to quit";
         cv::putText(
